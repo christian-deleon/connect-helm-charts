@@ -48,7 +48,7 @@ spec:
       serviceAccountName: {{ .Values.operator.serviceAccount.name }}
       containers:
         - name: {{ .Values.connect.applicationName }}
-          image: {{ .Values.operator.imageRepository }}:{{ .Values.operator.version | default "latest" }}
+          image: {{ include "onepassword-connect.image" (dict "repository" .Values.operator.imageRepository "tag" (.Values.operator.version | default "latest") "registry" .Values.operator.imageRegistry "context" .) }}
           imagePullPolicy: {{ .Values.connect.imagePullPolicy }}
           securityContext:
             runAsUser: 65532

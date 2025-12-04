@@ -2,6 +2,12 @@
 # that every value "{{ .Between.Curly.Braces }}" in this file needs to be
 # explicitly interpolated on the template side by using the `tpl` function.
 
+# Global image registry that can be used to override the default registry for all images
+# Example: "docker.io", "registry.example.com"
+# If not set, images will use the default registry (typically docker.io)
+global:
+  imageRegistry: ""
+
 # global common labels, applied to all ressources
 commonLabels: {}
 
@@ -18,6 +24,8 @@ connect:
     name: connect-api
     # The 1Password Connect API repository
     imageRepository: 1password/connect-api
+    # The 1Password Connect API image registry (overrides global.imageRegistry if set)
+    imageRegistry: ""
     resources:
       limits:
         memory: 128Mi
@@ -50,6 +58,8 @@ connect:
   sync:
     name: connect-sync
     imageRepository: 1password/connect-sync
+    # The 1Password Connect Sync image registry (overrides global.imageRegistry if set)
+    imageRegistry: ""
     resources: {}
     httpPort: 8081
     logLevel: info
@@ -264,6 +274,9 @@ operator:
 
   # The 1Password Operator repository
   imageRepository: 1password/onepassword-operator
+
+  # The 1Password Operator image registry (overrides global.imageRegistry if set)
+  imageRegistry: ""
 
   # How often the 1Password Operator will poll for secrets updates.
   pollingInterval: 600

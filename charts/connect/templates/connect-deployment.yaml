@@ -59,7 +59,7 @@ spec:
       {{- toYaml .Values.connect.tolerations | nindent 8 }}
       containers:
         - name: {{ .Values.connect.api.name }}
-          image: {{ .Values.connect.api.imageRepository }}:{{ tpl .Values.connect.version . }}
+          image: {{ include "onepassword-connect.image" (dict "repository" .Values.connect.api.imageRepository "tag" (tpl .Values.connect.version .) "registry" .Values.connect.api.imageRegistry "context" .) }}
           imagePullPolicy: {{ .Values.connect.imagePullPolicy }}
           securityContext:
             runAsUser: 999
@@ -121,7 +121,7 @@ spec:
               mountPath: /home/opuser/.op/certs
             {{- end }}
         - name: connect-sync
-          image: {{ .Values.connect.sync.imageRepository }}:{{ tpl .Values.connect.version . }}
+          image: {{ include "onepassword-connect.image" (dict "repository" .Values.connect.sync.imageRepository "tag" (tpl .Values.connect.version .) "registry" .Values.connect.sync.imageRegistry "context" .) }}
           imagePullPolicy: {{ .Values.connect.imagePullPolicy }}
           securityContext:
             runAsUser: 999

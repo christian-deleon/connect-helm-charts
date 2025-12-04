@@ -13,7 +13,6 @@ spec:
   restartPolicy: Never
   containers:
     - name: curl
-      image: {{ .Values.acceptanceTests.healthCheck.image.repository }}:{{ .Values.acceptanceTests.healthCheck.image.tag }}
-
+      image: {{ include "onepassword-connect.image" (dict "repository" .Values.acceptanceTests.healthCheck.image.repository "tag" .Values.acceptanceTests.healthCheck.image.tag "context" .) }}
       command: ["curl", "{{- include "onepassword-connect.url" . }}/health"]
 {{- end }}

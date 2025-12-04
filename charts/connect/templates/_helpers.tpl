@@ -134,3 +134,22 @@ Sets environment variables when profiler is enabled
   value: "{{ .Values.connect.profiler.keepLast }}"
   {{- end -}}
 {{- end -}}
+
+{{/*
+Construct the full image reference with optional registry prefix
+Usage: {{ include "onepassword-connect.image" (dict "repository" .Values.connect.api.imageRepository "tag" .Values.connect.version "registry" .Values.connect.api.imageRegistry "context" .) }}
+Priority: image-level registry > global registry > no registry
+*/}}
+{{- define "onepassword-connect.image" -}}
+{{- $registry := "" -}}
+{{- if .registry -}}
+{{- $registry = .registry -}}
+{{- else if .context.Values.global.imageRegistry -}}
+{{- $registry = .context.Values.global.imageRegistry -}}
+{{- end -}}
+{{- if $registry -}}
+{{- printf "%s/%s:%s" $registry .repository .tag -}}
+{{- else -}}
+{{- printf "%s:%s" .repository .tag -}}
+{{- end -}}
+{{- end -}}
